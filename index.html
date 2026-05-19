@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Meme Generator</h1>
+    <p class="subtitle">Bild wählen, Text hinzufügen, herunterladen</p>
+  </header>
+
+  <main class="app">
+    <aside class="controls">
+      <section class="control-group">
+        <span class="label">Vorlagen</span>
+        <div id="templateGrid" class="template-grid" role="listbox" aria-label="Meme-Vorlagen"></div>
+        <p class="hint template-hint">Oder eigenes Bild hochladen</p>
+        <label class="label" for="imageInput">Eigenes Bild</label>
+        <input type="file" id="imageInput" accept="image/*" class="file-input">
+      </section>
+
+      <section class="control-group">
+        <label class="label" for="topText">Text oben</label>
+        <input type="text" id="topText" class="text-input" placeholder="Oberer Text" maxlength="200">
+      </section>
+
+      <section class="control-group">
+        <label class="label" for="bottomText">Text unten</label>
+        <input type="text" id="bottomText" class="text-input" placeholder="Unterer Text" maxlength="200">
+      </section>
+
+      <section class="control-group">
+        <label class="label" for="fontSizeSlider">
+          Schriftgröße: <span id="fontSizeValue">48</span> px
+        </label>
+        <input type="range" id="fontSizeSlider" class="slider" min="24" max="120" value="48">
+        <p class="hint" id="activeTextHint">Aktiv: Text oben</p>
+      </section>
+
+      <section class="control-group">
+        <label class="label" for="textColorPicker">Textfarbe</label>
+        <div class="color-row">
+          <input type="color" id="textColorPicker" class="color-input" value="#ffffff">
+          <span id="textColorValue" class="color-hex">#ffffff</span>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <button type="button" id="addTextBtn" class="btn btn-secondary" disabled>
+          Text hinzufügen
+        </button>
+        <ul id="customTextList" class="custom-text-list"></ul>
+      </section>
+
+      <section class="control-group">
+        <button type="button" id="downloadBtn" class="btn btn-primary" disabled>
+          Meme herunterladen
+        </button>
+      </section>
+    </aside>
+
+    <section class="preview">
+      <figure class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="memeCanvas"></canvas>
+        <figcaption id="placeholder" class="placeholder">
+          <p>Bild wählen, um zu starten</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
